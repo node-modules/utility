@@ -72,7 +72,7 @@ describe('test/array.test.ts', () => {
     });
 
     it('should leave the array unchanged for non-integer indices', () => {
-      for (const index of [ NaN, 1.5, -1.5, Infinity, -Infinity ]) {
+      for (const index of [ NaN, 1.5, -1.5, -0.9999999999999999, Infinity, -Infinity ]) {
         const arr = [ 1, 2, 3 ];
         assert.equal(spliceOne(arr, index), arr);
         assert.deepEqual(arr, [ 1, 2, 3 ]);
