@@ -23,8 +23,12 @@ export function randomSlice<T = any>(arr: T[], num?: number): T[] {
  * @return {Array} the array instance
  */
 export function spliceOne<T = any>(arr: T[], index: number): T[] {
+  if (!Number.isInteger(index)) {
+    return arr;
+  }
+
   const idx = index < 0 ? arr.length + index : index;
-  // Not found or out of bounds
+  // Out of bounds
   if (idx < 0 || idx >= arr.length) {
     return arr;
   }

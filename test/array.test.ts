@@ -71,6 +71,14 @@ describe('test/array.test.ts', () => {
       assert.deepEqual(spliceOne([ 1, 2, 3 ], -5), [ 1, 2, 3 ]);
     });
 
+    it('should leave the array unchanged for non-integer indices', () => {
+      for (const index of [ NaN, 1.5, -1.5, -0.9999999999999999, Infinity, -Infinity ]) {
+        const arr = [ 1, 2, 3 ];
+        assert.equal(spliceOne(arr, index), arr);
+        assert.deepEqual(arr, [ 1, 2, 3 ]);
+      }
+    });
+
     it('should work with edge cases', () => {
       assert.deepEqual(spliceOne([ 1 ], 0), []);
       assert.deepEqual(spliceOne([ 1 ], 1), [ 1 ]);
