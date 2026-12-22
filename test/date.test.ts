@@ -90,6 +90,11 @@ describe('test/date.test.ts', () => {
       // Timezone GMT+0800
       assert.match(utils.YYYYMMDDHHmmss(1428894236645, {}), /^(19|20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) (0[0-9]|1[0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9]$)/);
     });
+
+    it('should format timestamp zero as the Unix epoch', () => {
+      const expected = utility.YYYYMMDDHHmmss(new Date(0));
+      assert.equal(utility.YYYYMMDDHHmmss(0), expected);
+    });
   });
 
   describe('YYYYMMDD()', () => {
@@ -306,6 +311,13 @@ describe('test/date.test.ts', () => {
       assert.equal((utility.timestamp(1385091596000) as Date).getTime(), 1385091596000);
       assert.equal((utility.timestamp('1385091596') as Date).getTime(), 1385091596000);
       assert.equal((utility.timestamp('1385091596000') as Date).getTime(), 1385091596000);
+    });
+
+    it('should parse timestamp zero as the Unix epoch', () => {
+      assert.deepEqual(utility.timestamp(0), new Date(0));
+      assert.deepEqual(utility.timestamp('0'), new Date(0));
+      assert.deepEqual(utility.parseTimestamp(0), new Date(0));
+      assert.equal(typeof utility.timestamp(), 'number');
     });
 
     it('should parse negative seconds while preserving existing unit inference', () => {
