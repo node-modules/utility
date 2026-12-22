@@ -24,7 +24,10 @@ export function getParamNames(func: (...args: any[]) => any, cache?: boolean): s
     return func.__cache_names as string[];
   }
   const str = func.toString();
-  const names = str.slice(str.indexOf('(') + 1, str.indexOf(')')).match(/([^\s,]+)/g) || [];
+  const arrowParam = str.match(/^(?:async\s+)?([$_\p{ID_Start}][$\u200C\u200D\p{ID_Continue}]*)\s*=>/u)?.[1];
+  const names = arrowParam
+    ? [ arrowParam ]
+    : str.slice(str.indexOf('(') + 1, str.indexOf(')')).match(/([^\s,]+)/g) || [];
   Reflect.set(func, '__cache_names', names);
   return names;
 }
