@@ -3,6 +3,12 @@ import * as utility from '../src/index.js';
 import * as utils from '../src/index.js';
 import { getParamNames } from '../src/index.js';
 
+const arrow: (value: string) => string = value => String(value.length);
+const asyncArrow: (payload: string) => Promise<string> = async payload => payload;
+const parenthesized = (value: string) => value.trim();
+const unicodeArrow: (entrée: string) => string = entrée => entrée;
+const asyncName: (async: string) => string = async => async;
+
 describe('test/function.test.ts', () => {
   describe('getParamNames()', () => {
     it('should throw on invalid input', () => {
@@ -19,6 +25,15 @@ describe('test/function.test.ts', () => {
       assert.deepEqual(getParamNames(function(_key1, _key2, _key3, _key4, _callback) {
         console.log('foo');
       }), [ '_key1', '_key2', '_key3', '_key4', '_callback' ]);
+    });
+
+    it('should return the parameter of single-argument arrow functions', () => {
+      assert.deepEqual(getParamNames(arrow), [ 'value' ]);
+      assert.deepEqual(getParamNames(arrow, false), [ 'value' ]);
+      assert.deepEqual(getParamNames(asyncArrow), [ 'payload' ]);
+      assert.deepEqual(getParamNames(parenthesized), [ 'value' ]);
+      assert.deepEqual(getParamNames(unicodeArrow), [ 'entrée' ]);
+      assert.deepEqual(getParamNames(asyncName), [ 'async' ]);
     });
 
     it('should return parameter names for utility functions', () => {
