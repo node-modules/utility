@@ -104,7 +104,7 @@ export interface YYYYMMDDHHmmssOptions {
  */
 export function YYYYMMDDHHmmss(d?: Date | string | number, options?: YYYYMMDDHHmmssOptions): string {
   let date: Date;
-  if (!d) {
+  if (!d && d !== 0) {
     date = new Date();
   } else if (d instanceof Date) {
     date = d;
@@ -160,7 +160,7 @@ export function datestruct(now?: Date): DateStruct {
  * Get Unix's timestamp in seconds.
  */
 export function timestamp(t?: number | string): number | Date {
-  if (t) {
+  if (t || t === 0) {
     // Convert timestamp to Date
     // Timestamp(timestampValue)
     let v = typeof t === 'string' ? Number(t) : t;
