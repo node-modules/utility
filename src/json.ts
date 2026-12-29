@@ -25,9 +25,8 @@ export interface JSONStringifyOptions {
 }
 
 export function writeJSONSync(filepath: string, content: string | object, options: JSONStringifyOptions = {}) {
-  options.space = options.space ?? 2;
   const data = typeof content === 'object'
-    ? `${JSON.stringify(content, options.replacer, options.space)}\n`
+    ? `${JSON.stringify(content, options.replacer, options.space ?? 2)}\n`
     : content;
   mkdirSync(dirname(filepath), { recursive: true });
   writeFileSync(filepath, data);
@@ -39,9 +38,8 @@ export async function readJSON<T = any>(filepath: string): Promise<T> {
 }
 
 export async function writeJSON(filepath: string, content: string | object, options: JSONStringifyOptions = {}) {
-  options.space = options.space ?? 2;
   const data = typeof content === 'object'
-    ? `${JSON.stringify(content, options.replacer, options.space)}\n`
+    ? `${JSON.stringify(content, options.replacer, options.space ?? 2)}\n`
     : content;
   await mkdir(dirname(filepath), { recursive: true });
   await writeFile(filepath, data, 'utf8');

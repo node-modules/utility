@@ -46,6 +46,17 @@ describe('test/json.test.ts', () => {
   });
 
   describe('writeJSONSync()', () => {
+    it('should use default indentation with frozen options', () => {
+      const target = path.join(__dirname, 'tmp/frozen-sync');
+      const options = Object.freeze({});
+      try {
+        utility.writeJSONSync(target, { a: 1 }, options);
+        assert.equal(fs.readFileSync(target, 'utf8'), '{\n  "a": 1\n}\n');
+      } finally {
+        fs.rmSync(target, { force: true });
+      }
+    });
+
     it('writeJSONSync() should write json object', () => {
       const target = path.join(__dirname, 'tmp/target');
 
@@ -105,6 +116,17 @@ describe('test/json.test.ts', () => {
   });
 
   describe('writeJSON()', () => {
+    it('should respect zero indentation with frozen options', async () => {
+      const target = path.join(__dirname, 'tmp/frozen-async');
+      const options = Object.freeze({ space: 0 });
+      try {
+        await utility.writeJSON(target, { a: 1 }, options);
+        assert.equal(fs.readFileSync(target, 'utf8'), '{"a":1}\n');
+      } finally {
+        fs.rmSync(target, { force: true });
+      }
+    });
+
     it('writeJSON() should write json object', async () => {
       const target = path.join(__dirname, 'tmp/target1');
 
